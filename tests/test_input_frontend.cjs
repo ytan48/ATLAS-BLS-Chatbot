@@ -60,13 +60,17 @@ async function run(file) {
 
   input.value = '🙂'.repeat(41); input.dispatchEvent(new w.Event('input'));
   assert.match(counter.textContent, /41 \/ 40.*over the limit/);
+  assert.equal(counter.style.color, 'rgb(185, 28, 28)');
   assert.equal(send.disabled, true);
   enter();
   assert.equal(attempts, 0);
   input.value = '🙂'.repeat(39) + ' a'; input.dispatchEvent(new w.Event('input'));
   assert.match(counter.textContent, /41 \/ 40/);
   input.value = '🙂'.repeat(39) + 'a'; input.dispatchEvent(new w.Event('input'));
-  assert.match(counter.textContent, /40 \/ 40.*approaching/);
+  assert.match(counter.textContent, /40 \/ 40.*limit reached/);
+  assert.equal(counter.style.color, 'rgb(185, 28, 28)');
+  input.value = '🙂'.repeat(39); input.dispatchEvent(new w.Event('input'));
+  assert.equal(counter.style.color, 'rgb(85, 85, 85)');
   assert.equal(enter({ shiftKey: true }), true);
   assert.equal(enter({ isComposing: true }), true);
   assert.equal(attempts, 0);

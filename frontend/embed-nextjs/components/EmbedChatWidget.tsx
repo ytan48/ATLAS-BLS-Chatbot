@@ -177,8 +177,8 @@ export default function EmbedChatWidget() {
             placeholder="Ask about transfer credits, ACE 240, tuition, or advising..."
             className="w-full resize-none rounded-lg border border-ilBlue30 bg-white p-2 text-sm text-ilBlue outline-none transition placeholder:text-ilStorm30 focus:border-ilBlue30"
           />
-          <div id="input-counter" aria-live="polite" className="text-xs text-ilBlue">
-            {limit === null ? 'Loading input limit...' : `${count.toLocaleString()} / ${limit.toLocaleString()} characters${count > limit ? ' - over the limit' : count >= limit * 0.9 ? ' - approaching the limit' : ''}`}
+          <div id="input-counter" aria-live="polite" className={`text-xs ${limit !== null && count >= limit ? 'text-red-700' : 'text-ilBlue'}`}>
+            {limit === null ? 'Loading input limit...' : `${count.toLocaleString()} / ${limit.toLocaleString()} characters${count > limit ? ' - over the limit' : count === limit ? ' - limit reached' : count >= limit * 0.9 ? ' - approaching the limit' : ''}`}
           </div>
           <div id="input-error" role="alert" className="text-xs text-red-700">{error}</div>
           <div className="mt-2 flex items-center justify-between gap-2">

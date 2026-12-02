@@ -473,8 +473,9 @@
   function updateCounter() {
     if (!inputConfig) { counter.textContent = 'Loading input limit...'; sendBtn.disabled = true; return; }
     const count = BLSInput.count(inputEl.value), limit = inputConfig.max_question_chars;
-    const warning = count > limit ? ' - over the limit' : count >= limit * 0.9 ? ' - approaching the limit' : '';
+    const warning = count > limit ? ' - over the limit' : count === limit ? ' - limit reached' : count >= limit * 0.9 ? ' - approaching the limit' : '';
     counter.textContent = `${count.toLocaleString()} / ${limit.toLocaleString()} characters${warning}`;
+    counter.style.color = count >= limit ? '#b91c1c' : '#555';
     sendBtn.disabled = submitting || count > limit;
   }
   inputEl.addEventListener('input', updateCounter);
